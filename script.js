@@ -19,13 +19,19 @@
       const numberFormat = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'KZT', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 });
       const pad = value => String(value).padStart(2, '0');
       const localDateValue = (date = new Date()) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+      const sumAmounts = items => items.reduce((sum, item) => sum + BigInt(item.amount), 0n);
+      function isValidDateValue(value) {
+        if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+        const date = new Date(`${value}T00:00:00Z`);
+        return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+      }
       dateInput.value = localDateValue();
 
       function loadExpenses() {
         try {
           const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
           if (!Array.isArray(data)) return [];
-          return data.filter(item => item && Number.isSafeInteger(Number(item.amount)) && Number(item.amount) > 0 && categoryIcons[item.category] && /^\d{4}-\d{2}-\d{2}$/.test(item.date) && Number.isFinite(item.createdAt));
+          return data.filter(item => item && Number.isSafeInteger(Number(item.amount)) && Number(item.amount) > 0 && categoryIcons[item.category] && isValidDateValue(item.date) && Number.isFinite(item.createdAt));
         } catch { return []; }
       }
       let expenses = loadExpenses();
@@ -131,9 +137,7 @@
           const key = ['food', 'transport', 'home', 'other'][index];
           const summary = document.querySelector(`#limit-summary-${key}`);
           if (!summary) return;
-          const spent = expenses.reduce((sum, item) =>
-            item.category === category && item.date.startsWith(`${currentMonth}-`) ? sum + Number(item.amount) : sum, 0
-          );
+          const spent = sumAmounts(expenses.filter(item => item.category === category && item.date.startsWith(`${currentMonth}-`)));
           summary.replaceChildren();
           const limitStat = document.createElement('div');
           limitStat.className = 'limit-stat';
@@ -157,7 +161,7 @@
           const remainingLabel = document.createElement('span');
           remainingLabel.textContent = 'Осталось';
           const remainingValue = document.createElement('strong');
-          const remaining = limits[category] - spent;
+          const remaining = BigInt(limits[category]) - spent;
           remainingValue.textContent = numberFormat.format(remaining);
           if (remaining < 0) remainingValue.classList.add('limit-overrun-value');
           remainingStat.append(remainingLabel, remainingValue);
@@ -166,7 +170,7 @@
             const warning = document.createElement('p');
             warning.className = 'limit-overrun';
             warning.setAttribute('role', 'status');
-            warning.textContent = `Превышение: ${numberFormat.format(Math.abs(remaining))}`;
+            warning.textContent = `Превышение: ${numberFormat.format(remaining < 0n ? -remaining : remaining)}`;
             summary.append(warning);
           }
         });
@@ -208,14 +212,14 @@
         const previousMonth = `${previousMonthStart.getFullYear()}-${pad(previousMonthStart.getMonth() + 1)}`;
         const currentExpenses = expenses.filter(item => item.date >= localDateValue(monthStart) && item.date <= monthEnd);
         const previousExpenses = expenses.filter(item => item.date.startsWith(`${previousMonth}-`));
-        const currentTotal = currentExpenses.reduce((sum, item) => sum + Number(item.amount), 0);
-        const previousTotal = previousExpenses.reduce((sum, item) => sum + Number(item.amount), 0);
-        const categoryTotals = Object.fromEntries(Object.keys(categoryIcons).map(category => [category, 0]));
-        currentExpenses.forEach(item => { categoryTotals[item.category] += Number(item.amount); });
+        const currentTotal = sumAmounts(currentExpenses);
+        const previousTotal = sumAmounts(previousExpenses);
+        const categoryTotals = Object.fromEntries(Object.keys(categoryIcons).map(category => [category, 0n]));
+        currentExpenses.forEach(item => { categoryTotals[item.category] += BigInt(item.amount); });
         const categoryOrder = Object.keys(categoryIcons);
         const topCategories = Object.entries(categoryTotals)
           .filter(([, total]) => total > 0)
-          .sort((a, b) => b[1] - a[1] || categoryOrder.indexOf(a[0]) - categoryOrder.indexOf(b[0]))
+          .sort((a, b) => (a[1] === b[1] ? 0 : a[1] > b[1] ? -1 : 1) || categoryOrder.indexOf(a[0]) - categoryOrder.indexOf(b[0]))
           .slice(0, 3);
 
         monthlyReport.querySelector('#report-month').textContent = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' }).format(now);
@@ -252,9 +256,9 @@
         values.textContent = `${previousMonthName}: ${numberFormat.format(previousTotal)} → ${currentMonthName}: ${numberFormat.format(currentTotal)}`;
         const change = document.createElement('p');
         change.className = 'report-change';
-        change.textContent = difference === 0
+        change.textContent = difference === 0n
           ? 'Без изменений'
-          : `Расходов ${difference > 0 ? 'больше' : 'меньше'} на ${numberFormat.format(Math.abs(difference))}`;
+          : `Расходов ${difference > 0n ? 'больше' : 'меньше'} на ${numberFormat.format(difference > 0n ? difference : -difference)}`;
         comparison.append(heading, values, change);
         const reportLines = [
           `Отчёт за ${new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' }).format(now)}`,
@@ -263,7 +267,7 @@
           ...(topCategories.length ? topCategories.map(([category, total]) => `${category}: ${numberFormat.format(total)}`) : ['Пока нет трат за этот месяц']),
           'Сравнение с прошлым месяцем:',
           `${previousMonthName}: ${numberFormat.format(previousTotal)} → ${currentMonthName}: ${numberFormat.format(currentTotal)}`,
-          difference === 0 ? 'Без изменений' : `Расходов ${difference > 0 ? 'больше' : 'меньше'} на ${numberFormat.format(Math.abs(difference))}`
+          difference === 0n ? 'Без изменений' : `Расходов ${difference > 0n ? 'больше' : 'меньше'} на ${numberFormat.format(difference > 0n ? difference : -difference)}`
         ];
         monthlyReportText = reportLines.join('\n');
         reportCopyText.value = monthlyReportText;
@@ -289,7 +293,7 @@
         const now = new Date();
         const yearMonth = `${now.getFullYear()}-${pad(now.getMonth() + 1)}`;
         document.querySelector('#month-name').textContent = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' }).format(now);
-        const monthlyTotal = expenses.reduce((sum, item) => item.date.startsWith(`${yearMonth}-`) ? sum + Number(item.amount) : sum, 0);
+        const monthlyTotal = sumAmounts(expenses.filter(item => item.date.startsWith(`${yearMonth}-`)));
         document.querySelector('#month-total').textContent = numberFormat.format(monthlyTotal);
         renderMonthlyReport(now);
         renderLimitSummaries();

@@ -488,7 +488,24 @@
         amountInput.focus();
       });
 
+      let midnightRefreshTimer;
+      function scheduleMidnightRefresh() {
+        clearTimeout(midnightRefreshTimer);
+        const now = new Date();
+        const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+        midnightRefreshTimer = setTimeout(() => {
+          render();
+          scheduleMidnightRefresh();
+        }, nextMidnight.getTime() - now.getTime() + 50);
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState !== 'visible') return;
+        render();
+        scheduleMidnightRefresh();
+      });
+
       renderLimitForms();
       renderTemplates();
       render();
+      scheduleMidnightRefresh();
     })();

@@ -12,6 +12,7 @@
       const cancelEditButton = document.querySelector('#cancel-edit');
       const entries = document.querySelector('#entries');
       const limitList = document.querySelector('#limit-list');
+      const monthlyReport = document.querySelector('#monthly-report');
       const reportCopyButton = document.querySelector('#report-copy');
       const reportCopyStatus = document.querySelector('#report-copy-status');
       const reportCopyText = document.querySelector('#report-copy-text');
@@ -217,9 +218,9 @@
           .sort((a, b) => b[1] - a[1] || categoryOrder.indexOf(a[0]) - categoryOrder.indexOf(b[0]))
           .slice(0, 3);
 
-        document.querySelector('#report-month').textContent = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' }).format(now);
-        document.querySelector('#report-total').textContent = numberFormat.format(currentTotal);
-        const categoryList = document.querySelector('#report-categories');
+        monthlyReport.querySelector('#report-month').textContent = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' }).format(now);
+        monthlyReport.querySelector('#report-total').textContent = numberFormat.format(currentTotal);
+        const categoryList = monthlyReport.querySelector('#report-categories');
         categoryList.replaceChildren();
         if (topCategories.length === 0) {
           const empty = document.createElement('li');
@@ -240,7 +241,7 @@
         }
 
         const difference = currentTotal - previousTotal;
-        const comparison = document.querySelector('#report-comparison');
+        const comparison = monthlyReport.querySelector('#report-comparison');
         comparison.replaceChildren();
         const heading = document.createElement('h3');
         heading.className = 'report-subtitle';

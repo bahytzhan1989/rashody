@@ -60,10 +60,10 @@
         Object.entries(categoryIcons).forEach(([category, icon], index) => {
           const key = ['food', 'transport', 'home', 'other'][index];
           const form = document.createElement('form');
-          form.className = 'limit-form';
+          form.className = 'grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(110px,140px)_auto] items-center gap-2 border-b border-outline-variant py-3 last:border-b-0 last:pb-0 max-[560px]:grid-cols-[minmax(0,1fr)_minmax(92px,120px)_auto]';
           form.noValidate = true;
           const label = document.createElement('label');
-          label.className = 'limit-category';
+          label.className = 'm-0 flex items-center gap-2 text-body-small font-semibold text-on-surface max-[560px]:text-label';
           label.htmlFor = `limit-${key}`;
           label.textContent = `${icon} ${category}`;
           const valueWrap = document.createElement('div');
@@ -102,7 +102,7 @@
           button.textContent = 'Сохранить';
           const summary = document.createElement('div');
           summary.id = `limit-summary-${key}`;
-          summary.className = 'limit-summary';
+          summary.className = 'col-span-full grid grid-cols-[repeat(3,minmax(0,1fr))] gap-2 rounded-lg bg-surface-container-low p-2';
           form.append(label, valueWrap, button, error, status, summary);
           form.addEventListener('input', () => { error.hidden = true; status.hidden = true; });
     
@@ -140,7 +140,7 @@
           const spent = sumAmounts(expenses.filter(item => item.category === category && item.date.startsWith(`${currentMonth}-`)));
           summary.replaceChildren();
           const limitStat = document.createElement('div');
-          limitStat.className = 'limit-stat';
+          limitStat.className = 'flex min-w-0 flex-col gap-1 text-label text-on-surface-variant';
           const limitLabel = document.createElement('span');
           limitLabel.textContent = 'Лимит';
           const limitValue = document.createElement('strong');
@@ -148,7 +148,7 @@
           limitStat.append(limitLabel, limitValue);
           summary.append(limitStat);
           const spentStat = document.createElement('div');
-          spentStat.className = 'limit-stat';
+          spentStat.className = 'flex min-w-0 flex-col gap-1 text-label text-on-surface-variant';
           const spentLabel = document.createElement('span');
           spentLabel.textContent = 'Потрачено';
           const spentValue = document.createElement('strong');
@@ -157,18 +157,19 @@
           summary.append(spentStat);
           if (limits[category] === undefined) return;
           const remainingStat = document.createElement('div');
-          remainingStat.className = 'limit-stat';
+          remainingStat.className = 'flex min-w-0 flex-col gap-1 text-label text-on-surface-variant';
           const remainingLabel = document.createElement('span');
           remainingLabel.textContent = 'Осталось';
           const remainingValue = document.createElement('strong');
           const remaining = BigInt(limits[category]) - spent;
           remainingValue.textContent = numberFormat.format(remaining);
-          if (remaining < 0) remainingValue.classList.add('limit-overrun-value');
+          remainingValue.className = 'text-body-small font-semibold tabular-nums text-on-surface [overflow-wrap:anywhere]';
+          if (remaining < 0) remainingValue.classList.add('text-error');
           remainingStat.append(remainingLabel, remainingValue);
           summary.append(remainingStat);
           if (remaining < 0) {
             const warning = document.createElement('p');
-            warning.className = 'limit-overrun';
+            warning.className = 'col-span-full m-0 text-label font-semibold text-error';
             warning.setAttribute('role', 'status');
             warning.textContent = `Превышение: ${numberFormat.format(remaining < 0n ? -remaining : remaining)}`;
             summary.append(warning);
@@ -201,8 +202,8 @@
       }
       function renderEmpty() {
         const empty = document.createElement('div');
-        empty.className = 'empty';
-        empty.innerHTML = '<div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7.5h14M7 4.5h10M7 10.5v8A1.5 1.5 0 0 0 8.5 20h7a1.5 1.5 0 0 0 1.5-1.5v-8M10 13v4m4-4v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="empty-title">Пока нет трат</div><div class="empty-hint">Добавьте первую запись — она появится здесь</div>';
+        empty.className = 'px-4 py-10 text-center';
+        empty.innerHTML = '<div class="mx-auto mb-3 grid size-12 place-items-center rounded-xl bg-primary-container text-primary"><svg class="size-6" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7.5h14M7 4.5h10M7 10.5v8A1.5 1.5 0 0 0 8.5 20h7a1.5 1.5 0 0 0 1.5-1.5v-8M10 13v4m4-4v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="text-body-small font-semibold text-on-surface">Пока нет трат</div><div class="mt-1 text-label text-on-surface-variant">Добавьте первую запись — она появится здесь</div>';
         entries.append(empty);
       }
       function renderMonthlyReport(now) {
@@ -228,16 +229,17 @@
         categoryList.replaceChildren();
         if (topCategories.length === 0) {
           const empty = document.createElement('li');
-          empty.className = 'report-empty';
+          empty.className = 'py-2 text-label text-on-surface-variant';
           empty.textContent = 'Пока нет трат за этот месяц';
           categoryList.append(empty);
         } else {
           topCategories.forEach(([category, total]) => {
             const row = document.createElement('li');
-            row.className = 'report-category';
+            row.className = 'flex min-h-[38px] min-w-0 items-center justify-between gap-3 text-body-small text-on-surface-variant';
             const name = document.createElement('span');
             name.textContent = `${categoryIcons[category]} ${category}`;
             const amount = document.createElement('strong');
+            amount.className = 'min-w-0 text-right text-body-small font-semibold tabular-nums text-on-surface [overflow-wrap:anywhere]';
             amount.textContent = numberFormat.format(total);
             row.append(name, amount);
             categoryList.append(row);
@@ -248,14 +250,15 @@
         const comparison = monthlyReport.querySelector('#report-comparison');
         comparison.replaceChildren();
         const heading = document.createElement('h3');
-        heading.className = 'report-subtitle';
+        heading.className = 'm-0 mb-2 text-body-small font-semibold text-on-surface';
         heading.textContent = 'Сравнение с прошлым месяцем';
         const values = document.createElement('p');
+        values.className = 'm-0 text-label leading-normal tabular-nums text-on-surface-variant [overflow-wrap:anywhere]';
         const previousMonthName = new Intl.DateTimeFormat('ru-RU', { month: 'long' }).format(previousMonthStart);
         const currentMonthName = new Intl.DateTimeFormat('ru-RU', { month: 'long' }).format(now);
         values.textContent = `${previousMonthName}: ${numberFormat.format(previousTotal)} → ${currentMonthName}: ${numberFormat.format(currentTotal)}`;
         const change = document.createElement('p');
-        change.className = 'report-change';
+        change.className = 'mt-1 text-label font-semibold text-primary';
         change.textContent = difference === 0n
           ? 'Без изменений'
           : `Расходов ${difference > 0n ? 'больше' : 'меньше'} на ${numberFormat.format(difference > 0n ? difference : -difference)}`;
@@ -307,18 +310,18 @@
         }
         for (const item of sorted) {
           const row = document.createElement('article');
-          row.className = 'entry';
+          row.className = 'grid min-h-[75px] grid-cols-[40px_minmax(0,1fr)_auto] items-center gap-3 border-b border-outline-variant px-4 py-3 last:border-b-0 max-[560px]:grid-cols-[38px_minmax(0,1fr)_auto] max-[560px]:gap-2 max-[560px]:px-3';
           const icon = document.createElement('div');
-          icon.className = 'category-icon';
+          icon.className = 'grid size-10 place-items-center rounded-lg bg-primary-container text-title max-[560px]:size-9';
           icon.setAttribute('aria-hidden', 'true');
           icon.textContent = categoryIcons[item.category];
           const info = document.createElement('div');
-          info.className = 'entry-info';
+          info.className = 'min-w-0';
           const comment = document.createElement('div');
-          comment.className = 'entry-comment';
+          comment.className = 'overflow-hidden text-body-small font-semibold text-on-surface text-ellipsis whitespace-nowrap';
           comment.textContent = item.comment || item.category;
           const details = document.createElement('div');
-          details.className = 'entry-details';
+          details.className = 'mt-1 flex flex-wrap gap-x-2 gap-y-1 text-label text-on-surface-variant';
           const category = document.createElement('span');
           category.textContent = item.category;
           const date = document.createElement('span');
@@ -326,10 +329,10 @@
           details.append(category, date);
           info.append(comment, details);
           const amount = document.createElement('div');
-          amount.className = 'entry-amount';
+          amount.className = 'whitespace-nowrap text-body-small font-bold tabular-nums text-on-surface max-[560px]:text-label';
           amount.textContent = numberFormat.format(Number(item.amount));
           const side = document.createElement('div');
-          side.className = 'entry-side';
+          side.className = 'flex flex-col items-end gap-1';
           const editButton = document.createElement('button');
           editButton.type = 'button';
           editButton.className = 'entry-edit';
@@ -402,10 +405,10 @@
         templateList.replaceChildren();
         templateEmpty.hidden = templates.length > 0;
         templates.forEach((item, index) => {
-          const row = document.createElement('div'); row.className = 'template-item';
+          const row = document.createElement('div'); row.className = 'grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-lg border border-outline-variant p-2';
           const select = document.createElement('button'); select.type = 'button'; select.className = 'template-select';
-          const title = document.createElement('span'); title.className = 'template-title'; title.textContent = item.name;
-          const details = document.createElement('span'); details.className = 'template-details';
+          const title = document.createElement('span'); title.className = 'block overflow-hidden text-body-small font-semibold text-on-surface text-ellipsis whitespace-nowrap'; title.textContent = item.name;
+          const details = document.createElement('span'); details.className = 'mt-1 block text-label text-on-surface-variant [overflow-wrap:anywhere]';
           details.textContent = `${numberFormat.format(Number(item.amount))} · ${item.category}${item.comment ? ` · ${item.comment}` : ''}`;
           select.append(title, details); select.setAttribute('aria-label', `Выбрать шаблон ${item.name}: ${numberFormat.format(Number(item.amount))}, ${item.category}`);
           select.addEventListener('click', () => { amountInput.value = String(item.amount); categoryInput.value = item.category; dateInput.value = localDateValue(); document.querySelector('#comment').value = item.comment; clearError(); amountInput.focus(); });

@@ -14,13 +14,6 @@
     * { box-sizing: border-box; }
     body { min-width: 320px; min-height: 100vh; margin: 0; }
     button, input, select { font: inherit; }
-    .topbar { height: 68px; background: rgba(255,255,255,.82); border-bottom: 1px solid var(--line); }
-    .topbar-inner { width: min(900px, calc(100% - 48px)); height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; letter-spacing: -.3px; }
-    .brand-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; background: var(--green); color: #fff; }
-    .brand-icon svg { width: 19px; height: 19px; }
-    .top-caption { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; }
-    .top-caption svg { width: 16px; height: 16px; color: var(--green); }
     main { width: min(760px, calc(100% - 48px)); margin: 45px auto 72px; }
     .intro { margin-bottom: 25px; }
     .eyebrow { margin: 0 0 8px; color: var(--green); font-size: 11px; font-weight: 750; letter-spacing: 1.2px; text-transform: uppercase; }
@@ -116,11 +109,8 @@
     .empty-title { font-size: 13px; font-weight: 650; }
     .empty-hint { margin-top: 5px; color: #90968d; font-size: 12px; }
     @media (max-width: 560px) {
-      .topbar { height: 60px; }
-      .topbar-inner, main { width: calc(100% - 32px); }
+      main { width: calc(100% - 32px); }
       main { margin-top: 32px; }
-      .top-caption { font-size: 0; }
-      .top-caption svg { width: 18px; height: 18px; }
       .monthly { min-height: 136px; padding: 21px; }
       .card { padding: 21px 17px; }
       form { grid-template-columns: 1fr; gap: 14px; }

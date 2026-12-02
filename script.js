@@ -98,7 +98,7 @@
           status.textContent = 'Лимит сохранён';
           status.hidden = true;
           const button = document.createElement('button');
-          button.className = 'limit-save';
+          button.className = 'min-h-11 cursor-pointer rounded-lg border border-outline-variant bg-surface-container-low px-3 text-label font-semibold text-primary transition-colors hover:bg-primary-container focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15';
           button.type = 'submit';
           button.textContent = 'Сохранить';
           const summary = document.createElement('div');
@@ -336,7 +336,7 @@
           side.className = 'flex flex-col items-end gap-1';
           const editButton = document.createElement('button');
           editButton.type = 'button';
-          editButton.className = 'entry-edit';
+          editButton.className = 'min-h-11 cursor-pointer whitespace-nowrap rounded-lg border border-outline-variant bg-surface-container-low px-3 text-label font-semibold text-primary transition-colors hover:bg-primary-container focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15';
           editButton.textContent = 'Изменить';
           editButton.setAttribute('aria-label', `Изменить трату: ${numberFormat.format(Number(item.amount))}, ${item.category}, ${formatDate(item.date)}`);
           editButton.addEventListener('click', () => {
@@ -407,13 +407,13 @@
         templateEmpty.hidden = templates.length > 0;
         templates.forEach((item, index) => {
           const row = document.createElement('div'); row.className = 'grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-lg border border-outline-variant p-2';
-          const select = document.createElement('button'); select.type = 'button'; select.className = 'template-select';
+          const select = document.createElement('button'); select.type = 'button'; select.className = 'min-h-11 min-w-0 cursor-pointer rounded-lg bg-transparent p-2 text-left text-on-surface hover:bg-primary-container focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15';
           const title = document.createElement('span'); title.className = 'block overflow-hidden text-body-small font-semibold text-on-surface text-ellipsis whitespace-nowrap'; title.textContent = item.name;
           const details = document.createElement('span'); details.className = 'mt-1 block text-label text-on-surface-variant [overflow-wrap:anywhere]';
           details.textContent = `${numberFormat.format(Number(item.amount))} · ${item.category}${item.comment ? ` · ${item.comment}` : ''}`;
           select.append(title, details); select.setAttribute('aria-label', `Выбрать шаблон ${item.name}: ${numberFormat.format(Number(item.amount))}, ${item.category}`);
           select.addEventListener('click', () => { amountInput.value = String(item.amount); categoryInput.value = item.category; dateInput.value = localDateValue(); document.querySelector('#comment').value = item.comment; clearError(); amountInput.focus(); });
-          const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'template-delete'; remove.textContent = 'Удалить'; remove.setAttribute('aria-label', `Удалить шаблон ${item.name}`);
+          const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'min-h-11 cursor-pointer whitespace-nowrap rounded-lg border border-error bg-surface px-3 text-label font-semibold text-error transition-colors hover:bg-error/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-error/15'; remove.textContent = 'Удалить'; remove.setAttribute('aria-label', `Удалить шаблон ${item.name}`);
           remove.addEventListener('click', () => {
             const nextTemplates = templates.filter((_, itemIndex) => itemIndex !== index);
             if (!persistTemplates(nextTemplates)) { templateError.textContent = 'Не удалось удалить шаблон. Попробуйте ещё раз.'; templateError.hidden = false; return; }

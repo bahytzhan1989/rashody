@@ -19,36 +19,12 @@
     .eyebrow { margin: 0 0 8px; color: var(--green); font-size: 11px; font-weight: 750; letter-spacing: 1.2px; text-transform: uppercase; }
     h1 { margin: 0; font-size: clamp(30px, 5vw, 38px); line-height: 1.15; letter-spacing: -1.3px; }
     .intro p:last-child { margin: 9px 0 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
-    .report-copy { width: 100%; min-height: 44px; margin-top: 14px; padding: 0 14px; border: 1px solid #dce6dc; border-radius: 9px; background: #f7faf6; color: var(--green); font-size: 13px; font-weight: 650; cursor: pointer; }
-    .report-copy:hover { border-color: #bdd0bf; background: var(--green-soft); }
-    .report-copy:focus-visible { outline: 3px solid rgba(50,104,73,.25); outline-offset: 2px; }
     .report-copy-status { margin: 8px 0 0; color: var(--green); font-size: 12px; }
     .report-copy-text { width: 100%; min-height: 130px; margin-top: 8px; resize: vertical; font-size: 12px; line-height: 1.5; }
-    .limit-save { min-height: 44px; padding: 0 13px; border: 1px solid #dce6dc; border-radius: 9px; background: #f7faf6; color: var(--green); font-size: 12px; font-weight: 650; cursor: pointer; transition: background .15s, border-color .15s; }
-    .limit-save:hover { border-color: #bdd0bf; background: var(--green-soft); }
-    .limit-save:focus-visible { outline: 3px solid rgba(50,104,73,.25); outline-offset: 2px; }
-    .submit { min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 9px; background: var(--green); color: #fff; font-size: 12px; font-weight: 650; cursor: pointer; transition: background .15s, transform .15s; }
-    .submit:hover { transform: translateY(-1px); background: #28583c; }
-    .submit:focus-visible { outline: 3px solid rgba(50,104,73,.28); outline-offset: 2px; }
-    .submit svg { width: 16px; height: 16px; }
-    .cancel-edit { min-height: 44px; padding: 0 14px; border: 1px solid #dce6dc; border-radius: 9px; background: #fff; color: #596257; font-size: 12px; font-weight: 650; cursor: pointer; }
-    .cancel-edit:focus-visible, .entry-edit:focus-visible { outline: 3px solid rgba(50,104,73,.25); outline-offset: 2px; }
     [hidden] { display: none !important; }
-    .entry-edit { min-height: 44px; padding: 0 10px; border: 1px solid #dce6dc; border-radius: 8px; background: #f7faf6; color: var(--green); font-size: 11px; font-weight: 650; cursor: pointer; }
-    .entry-edit:hover { background: var(--green-soft); }
     @media (max-width: 560px) {
       main { width: calc(100% - 32px); }
       main { margin-top: 32px; }
-      .limit-save { padding: 0 10px; }
-      .entry-edit { padding: 0 8px; font-size: 10px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
-.template-save, .template-select, .template-delete { min-height: 44px; border-radius: 9px; cursor: pointer; font: inherit; }
-.template-save { padding: 0 14px; border: 1px solid #dce6dc; background: #f7faf6; color: var(--green); font-size: 12px; font-weight: 650; }
-.template-save:hover, .template-select:hover { background: var(--green-soft); }
-.template-select { min-width: 0; padding: 6px 9px; border: 0; background: #fff; text-align: left; }
-.template-delete { padding: 0 10px; border: 1px solid #eee2df; background: #fff; color: #9b493d; font-size: 12px; }
-.template-delete:hover { background: #fff7f5; }
-.template-save:focus-visible, .template-select:focus-visible, .template-delete:focus-visible { outline: 3px solid rgba(50,104,73,.25); outline-offset: 2px; }
-@media (max-width: 560px) { .template-save { width: 100%; } }

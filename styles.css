@@ -14,8 +14,6 @@
     * { box-sizing: border-box; }
     body { min-width: 320px; min-height: 100vh; margin: 0; }
     button, input, select { font: inherit; }
-    main { width: min(760px, calc(100% - 48px)); margin: 45px auto 72px; }
-    .intro { margin-bottom: 25px; }
     .eyebrow { margin: 0 0 8px; color: var(--green); font-size: 11px; font-weight: 750; letter-spacing: 1.2px; text-transform: uppercase; }
     h1 { margin: 0; font-size: clamp(30px, 5vw, 38px); line-height: 1.15; letter-spacing: -1.3px; }
     .intro p:last-child { margin: 9px 0 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
@@ -23,8 +21,6 @@
     .report-copy-text { width: 100%; min-height: 130px; margin-top: 8px; resize: vertical; font-size: 12px; line-height: 1.5; }
     [hidden] { display: none !important; }
     @media (max-width: 560px) {
-      main { width: calc(100% - 32px); }
-      main { margin-top: 32px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 

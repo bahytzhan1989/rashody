@@ -53,8 +53,8 @@
       <div class="flex items-center gap-2 font-sans text-label text-on-surface-variant max-[560px]:text-[0px]"><svg class="size-4 text-primary max-[560px]:size-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M9 12h6m-3-3v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Ваш бюджет под контролем</div>
     </div>
   </header>
-  <main>
-    <section class="intro" aria-labelledby="page-title">
+  <main class="mx-auto mb-[72px] mt-12 grid w-[calc(100%_-_48px)] max-w-[760px] grid-cols-1 gap-x-6 max-[560px]:mt-8 max-[560px]:w-[calc(100%_-_32px)] min-[960px]:w-[calc(100%_-_64px)] min-[960px]:max-w-[1200px] min-[960px]:grid-cols-2">
+    <section class="intro mb-6 min-[960px]:col-span-2" aria-labelledby="page-title">
       <p class="eyebrow">Личный бюджет</p>
       <h1 id="page-title">Мои расходы</h1>
       <p>Добавляйте траты и следите за расходами в течение месяца.</p>
@@ -69,7 +69,7 @@
       <div class="relative z-10 grid size-12 shrink-0 place-items-center rounded-lg border border-on-primary/30 text-on-primary" aria-hidden="true"><svg class="size-6" viewBox="0 0 24 24" fill="none"><path d="m4 17.5 5-5.5 3.5 3L20 7m-5 0h5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </section>
 
-    <section class="mt-6 rounded-xl border border-outline bg-surface p-6 shadow-level-1 max-[560px]:px-4" id="monthly-report" aria-labelledby="report-title">
+    <section class="mt-6 rounded-xl border border-outline bg-surface p-6 shadow-level-1 max-[560px]:px-4 min-[960px]:mt-0" id="monthly-report" aria-labelledby="report-title">
       <div class="mb-5">
         <h2 class="m-0 text-title-medium font-semibold tracking-[-0.35px] text-on-surface" id="report-title">Отчёт за месяц</h2>
         <p class="mt-1 text-label text-on-surface-variant" id="report-month"></p>
@@ -83,7 +83,7 @@
       <textarea class="report-copy-text" id="report-copy-text" aria-label="Текст отчёта для ручного копирования" readonly hidden></textarea>
     </section>
 
-    <section class="mt-6 rounded-xl border border-outline bg-surface p-6 shadow-level-1 max-[560px]:px-4" aria-labelledby="budget-title">
+    <section class="mt-6 rounded-xl border border-outline bg-surface p-6 shadow-level-1 max-[560px]:px-4 min-[960px]:col-start-1" aria-labelledby="budget-title">
       <div class="mb-5">
         <h2 class="m-0 text-title-medium font-semibold tracking-[-0.35px] text-on-surface" id="budget-title">Лимиты на месяц</h2>
         <p class="mt-1 text-label text-on-surface-variant">Сохранённые лимиты действуют каждый месяц, пока вы их не измените.</p>
@@ -91,7 +91,7 @@
       <div class="limit-list" id="limit-list"></div>
     </section>
 
-    <section class="mt-6 rounded-xl border border-outline bg-surface p-6 shadow-level-1 max-[560px]:px-4" aria-labelledby="form-title">
+    <section class="mt-6 rounded-xl border border-outline bg-surface p-6 shadow-level-1 max-[560px]:px-4 min-[960px]:col-start-2" aria-labelledby="form-title">
       <div class="mb-5">
         <h2 class="m-0 text-title-medium font-semibold tracking-[-0.35px] text-on-surface" id="form-title">Добавить трату</h2>
         <p class="mt-1 text-label text-on-surface-variant">Заполните детали расхода</p>
@@ -140,7 +140,7 @@
       </section>
     </section>
 
-    <section class="mt-9" aria-labelledby="history-title">
+    <section class="mt-9 min-[960px]:col-span-2" aria-labelledby="history-title">
       <div class="mb-3 flex items-center justify-between gap-3"><h2 class="m-0 text-title-large font-semibold tracking-[-0.35px] text-on-surface" id="history-title">История трат</h2><span class="rounded-full bg-surface-container px-2 py-1 text-label font-semibold text-on-surface-variant" id="entry-count">0 записей</span></div>
       <div class="overflow-hidden rounded-xl border border-outline bg-surface" id="entries" aria-live="polite"></div>
     </section>

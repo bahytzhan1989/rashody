@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3f7">
+  <title>Вечер вёрстки</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-page: #fff0e5;
+      --color-surface: #ffffff;
+      --color-on-surface: #211d25;
+      --color-on-surface-variant: #625e66;
+      --color-event: #5035f5;
+      --color-on-event: #ffffff;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --text-headline: 18px;
+      --text-body: 14px;
+      --text-label: 12px;
+      --shadow-card: 0 2px 6px rgb(46 32 82 / 8%);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-page font-sans text-on-surface">
+  <main class="flex min-h-screen items-center justify-center px-5 py-8">
+    <article class="flex min-h-[520px] w-full max-w-[488px] flex-col overflow-hidden rounded-[24px] bg-surface shadow-card min-[768px]:min-h-[440px] min-[768px]:max-w-[1200px] min-[768px]:flex-row min-[768px]:rounded-[28px]">
+      <div class="flex min-h-[170px] items-center justify-center bg-event px-6 py-4 text-center text-on-event min-[768px]:min-h-[440px] min-[768px]:w-1/3 min-[768px]:shrink-0">
+        <div>
+          <p class="text-[36px] font-semibold leading-none min-[768px]:text-[40px]">04</p>
+          <p class="mt-2 text-label uppercase">декабря</p>
+        </div>
+      </div>
+
+      <div class="flex flex-1 flex-col p-5 min-[768px]:justify-center min-[768px]:px-12 min-[768px]:py-10">
+        <h1 class="text-headline font-bold leading-tight tracking-tight min-[768px]:text-[18px]">Вечер вёрстки</h1>
+        <p class="mt-3 text-[12px] leading-[1.4] text-on-surface-variant min-[768px]:max-w-[360px]">Собираем страницы с ИИ и проверяем их на телефоне, планшете и компьютере.</p>
+
+        <button class="mt-6 min-h-11 w-full cursor-pointer rounded-md bg-event px-6 text-label font-semibold text-on-event transition-colors hover:bg-event/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-event/25 min-[768px]:mt-6 min-[768px]:w-fit" type="button">Записаться</button>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

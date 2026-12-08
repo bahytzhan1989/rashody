@@ -408,7 +408,7 @@
         templates.forEach((item, index) => {
           const row = document.createElement('div'); row.className = 'grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-lg border border-outline-variant p-2';
           const select = document.createElement('button'); select.type = 'button'; select.className = 'min-h-11 min-w-0 cursor-pointer rounded-lg bg-transparent p-2 text-left text-on-surface hover:bg-primary-container focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15';
-          const title = document.createElement('span'); title.className = 'block overflow-hidden text-body-small font-semibold text-on-surface text-ellipsis whitespace-nowrap'; title.textContent = item.name;
+          const title = document.createElement('span'); title.className = 'block text-body-small font-semibold text-on-surface [overflow-wrap:anywhere]'; title.textContent = item.name;
           const details = document.createElement('span'); details.className = 'mt-1 block text-label text-on-surface-variant [overflow-wrap:anywhere]';
           details.textContent = `${numberFormat.format(Number(item.amount))} · ${item.category}${item.comment ? ` · ${item.comment}` : ''}`;
           select.append(title, details); select.setAttribute('aria-label', `Выбрать шаблон ${item.name}: ${numberFormat.format(Number(item.amount))}, ${item.category}`);

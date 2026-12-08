@@ -60,10 +60,10 @@
         Object.entries(categoryIcons).forEach(([category, icon], index) => {
           const key = ['food', 'transport', 'home', 'other'][index];
           const form = document.createElement('form');
-          form.className = 'grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(110px,140px)_auto] items-center gap-2 border-b border-outline-variant py-3 last:border-b-0 last:pb-0 max-[560px]:grid-cols-[minmax(0,1fr)_minmax(92px,120px)_auto]';
+          form.className = 'grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(110px,140px)_auto] items-center gap-2 border-b border-outline-variant py-3 last:border-b-0 last:pb-0 max-[560px]:grid-cols-[minmax(0,1fr)_minmax(76px,100px)_auto]';
           form.noValidate = true;
           const label = document.createElement('label');
-          label.className = 'm-0 flex items-center gap-2 text-body-small font-semibold text-on-surface max-[560px]:text-label';
+          label.className = 'm-0 flex min-w-0 flex-wrap items-center gap-2 text-body-small font-semibold text-on-surface max-[560px]:text-label';
           label.htmlFor = `limit-${key}`;
           label.textContent = `${icon} ${category}`;
           const valueWrap = document.createElement('div');

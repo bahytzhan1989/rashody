@@ -53,8 +53,8 @@
       <div class="flex items-center gap-2 font-sans text-label text-on-surface-variant max-[560px]:text-[0px]"><svg class="size-4 text-primary max-[560px]:size-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M9 12h6m-3-3v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Ваш бюджет под контролем</div>
     </div>
   </header>
-  <main class="mx-auto mb-[72px] mt-8 grid w-[calc(100%_-_32px)] max-w-[760px] grid-cols-1 gap-x-6 sm:mt-12 sm:w-[calc(100%_-_48px)]">
-    <section class="intro mb-6 min-w-0" aria-labelledby="page-title">
+  <main class="mx-auto mb-[72px] mt-8 grid w-[calc(100%_-_32px)] max-w-[760px] grid-cols-1 gap-x-6 sm:mt-12 sm:w-[calc(100%_-_48px)] md:max-w-[900px] lg:max-w-[1120px] lg:grid-cols-2">
+    <section class="intro mb-6 min-w-0 lg:col-span-2" aria-labelledby="page-title">
       <p class="eyebrow">Личный бюджет</p>
       <h1 id="page-title">Мои расходы</h1>
       <p>Добавляйте траты и следите за расходами в течение месяца.</p>
@@ -83,7 +83,7 @@
       <textarea class="report-copy-text" id="report-copy-text" aria-label="Текст отчёта для ручного копирования" readonly hidden></textarea>
     </section>
 
-    <section class="mt-6 min-w-0 rounded-xl border border-outline bg-surface p-4 shadow-level-1 sm:p-6 min-[960px]:col-start-1" aria-labelledby="budget-title">
+    <section class="mt-6 min-w-0 rounded-xl border border-outline bg-surface p-4 shadow-level-1 sm:p-6" aria-labelledby="budget-title">
       <div class="mb-5">
         <h2 class="m-0 text-title-medium font-semibold tracking-[-0.35px] text-on-surface" id="budget-title">Лимиты на месяц</h2>
         <p class="mt-1 text-label text-on-surface-variant">Сохранённые лимиты действуют каждый месяц, пока вы их не измените.</p>
@@ -140,7 +140,7 @@
       </section>
     </section>
 
-    <section class="mt-9 min-w-0" aria-labelledby="history-title">
+    <section class="mt-9 min-w-0 lg:col-span-2" aria-labelledby="history-title">
       <div class="mb-3 flex items-center justify-between gap-3"><h2 class="m-0 text-title-large font-semibold tracking-[-0.35px] text-on-surface" id="history-title">История трат</h2><span class="rounded-full bg-surface-container px-2 py-1 text-label font-semibold text-on-surface-variant" id="entry-count">0 записей</span></div>
       <div class="overflow-hidden rounded-xl border border-outline bg-surface" id="entries" aria-live="polite"></div>
     </section>

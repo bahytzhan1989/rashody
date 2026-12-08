@@ -319,7 +319,7 @@
           const info = document.createElement('div');
           info.className = 'min-w-0';
           const comment = document.createElement('div');
-          comment.className = 'overflow-hidden text-body-small font-semibold text-on-surface text-ellipsis whitespace-nowrap';
+          comment.className = 'text-body-small font-semibold text-on-surface [overflow-wrap:anywhere]';
           comment.textContent = item.comment || item.category;
           const details = document.createElement('div');
           details.className = 'mt-1 flex flex-wrap gap-x-2 gap-y-1 text-label text-on-surface-variant';

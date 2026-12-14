@@ -514,10 +514,120 @@
 
       const feedbackForm = document.querySelector('#feedback-form');
       const feedbackStatus = document.querySelector('#feedback-status');
+      const feedbackName = document.querySelector('#feedback-name');
+      const feedbackNameError = document.querySelector('#feedback-name-error');
+      const feedbackEmail = document.querySelector('#feedback-email');
+      const feedbackEmailError = document.querySelector('#feedback-email-error');
+      const feedbackPhone = document.querySelector('#feedback-phone');
+      const feedbackPhoneError = document.querySelector('#feedback-phone-error');
+      const feedbackMessage = document.querySelector('#feedback-message');
+      const feedbackMessageError = document.querySelector('#feedback-message-error');
+      // Возвращает подсказку, если не введены имя и фамилия.
+      function getFeedbackNameError(value) {
+        const name = value.trim();
+        if (!name) return 'Введите имя и фамилию.';
+        if (!/\s/.test(name)) return 'Введите имя и фамилию через пробел.';
+        return '';
+      }
+      // Возвращает подсказку, если e-mail пустой, содержит пробел или не содержит @.
+      function getFeedbackEmailError(value) {
+        const email = value.trim();
+        if (!email) return 'Введите e-mail.';
+        if (/\s/.test(email)) return 'Уберите пробелы из e-mail.';
+        if (!email.includes('@')) return 'Введите e-mail с символом @.';
+        return '';
+      }
+      // Показывает или очищает текст ошибки поля.
+      function setFeedbackError(errorElement, message) {
+        errorElement.textContent = message;
+        errorElement.hidden = !message;
+      }
+      // Форматирует введённые цифры номера телефона.
+      function formatFeedbackPhone(digits) {
+        if (!digits) return '';
+        const countryCode = digits.slice(0, 1);
+        const localNumber = digits.slice(1, 11);
+        let formatted = `+${countryCode}`;
+        if (localNumber.length > 0) formatted += ` (${localNumber.slice(0, 3)}`;
+        if (localNumber.length > 3) formatted += `) ${localNumber.slice(3, 6)}`;
+        if (localNumber.length > 6) formatted += ` ${localNumber.slice(6, 8)}`;
+        if (localNumber.length > 8) formatted += ` ${localNumber.slice(8, 10)}`;
+        return formatted;
+      }
+      // Возвращает подсказку, если номер телефона заполнен неверно.
+      function getFeedbackPhoneError(value) {
+        const trimmedPhone = value.trim();
+        if (!trimmedPhone) return 'Введите номер телефона.';
+        if (/[^0-9+()\s-]/.test(trimmedPhone)) return 'Введите номер цифрами: код 7 и ещё 10 цифр.';
+        const digits = trimmedPhone.replace(/\D/g, '');
+        if (!digits.startsWith('7')) return 'Номер должен начинаться с 7.';
+        if (digits.length !== 11) return 'Введите 11 цифр: код 7 и ещё 10 цифр.';
+        return '';
+      }
+      // Проверяет и форматирует номер, сохраняя ошибку до исправления поля.
+      function updateFeedbackPhone() {
+        const enteredPhone = feedbackPhone.value;
+        const enteredDigits = enteredPhone.replace(/\D/g, '');
+        const hasInvalidCharacters = /[^0-9+()\s-]/.test(enteredPhone);
+        const hasTooManyDigits = enteredDigits.length > 11;
+        const previousError = !feedbackPhoneError.hidden;
+        if (hasInvalidCharacters || hasTooManyDigits) {
+          feedbackPhoneError.textContent = getFeedbackPhoneError(enteredPhone) || 'Введите 11 цифр: код 7 и ещё 10 цифр.';
+          feedbackPhoneError.hidden = false;
+          return;
+        }
+        feedbackPhone.value = formatFeedbackPhone(enteredDigits);
+        const phoneError = getFeedbackPhoneError(feedbackPhone.value);
+        if (phoneError && (previousError || enteredDigits.length === 11)) {
+          feedbackPhoneError.textContent = phoneError;
+          feedbackPhoneError.hidden = false;
+        } else if (!phoneError) {
+          feedbackPhoneError.textContent = '';
+          feedbackPhoneError.hidden = true;
+        }
+      }
+      feedbackPhone.addEventListener('input', updateFeedbackPhone);
+      feedbackName.addEventListener('input', () => {
+        if (!feedbackNameError.hidden) setFeedbackError(feedbackNameError, getFeedbackNameError(feedbackName.value));
+      });
+      feedbackEmail.addEventListener('input', () => {
+        if (!feedbackEmailError.hidden) setFeedbackError(feedbackEmailError, getFeedbackEmailError(feedbackEmail.value));
+      });
+      feedbackMessage.addEventListener('input', () => {
+        const message = feedbackMessage.value.trim();
+        if (message && feedbackMessage.value.length <= 300) {
+          feedbackMessageError.textContent = '';
+          feedbackMessageError.hidden = true;
+        }
+      });
       feedbackForm.addEventListener('submit', event => {
         event.preventDefault();
-        feedbackForm.reset();
-        feedbackStatus.hidden = false;
+        feedbackStatus.hidden = true;
+        const nameError = getFeedbackNameError(feedbackName.value);
+        const emailError = getFeedbackEmailError(feedbackEmail.value);
+        const message = feedbackMessage.value.trim();
+        const phoneError = getFeedbackPhoneError(feedbackPhone.value);
+        const messageError = !message
+          ? 'Введите сообщение.'
+          : feedbackMessage.value.length > 300
+            ? 'Сообщение должно быть не длиннее 300 символов.'
+            : '';
+        setFeedbackError(feedbackNameError, nameError);
+        setFeedbackError(feedbackEmailError, emailError);
+        setFeedbackError(feedbackPhoneError, phoneError);
+        setFeedbackError(feedbackMessageError, messageError);
+        if (nameError) {
+          feedbackName.focus();
+        } else if (emailError) {
+          feedbackEmail.focus();
+        } else if (phoneError) {
+          feedbackPhone.focus();
+        } else if (messageError) {
+          feedbackMessage.focus();
+        } else {
+          feedbackForm.reset();
+          feedbackStatus.hidden = false;
+        }
       });
 
       renderLimitForms();

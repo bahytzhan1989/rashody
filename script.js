@@ -522,19 +522,41 @@
       const feedbackPhoneError = document.querySelector('#feedback-phone-error');
       const feedbackMessage = document.querySelector('#feedback-message');
       const feedbackMessageError = document.querySelector('#feedback-message-error');
-      // Возвращает подсказку, если не введены имя и фамилия.
+      // Проверяет имя и фамилию по длине, буквам, дефису и одному пробелу.
       function getFeedbackNameError(value) {
         const name = value.trim();
         if (!name) return 'Введите имя и фамилию.';
-        if (!/\s/.test(name)) return 'Введите имя и фамилию через пробел.';
+        if (name.length > 100) return 'Имя и фамилия должны быть не длиннее 100 символов.';
+        if (/[^A-Za-zА-Яа-яЁё -]/.test(name)) return 'Имя и фамилия могут содержать только буквы, пробел и дефис.';
+        if (!name.includes(' ')) return 'Введите имя и фамилию через пробел.';
+        const nameParts = name.split(' ');
+        if (nameParts.length !== 2 || nameParts.some(part => !part)) return 'Введите имя и фамилию через один пробел.';
+        const namePartPattern = /^[A-Za-zА-Яа-яЁё]+(?:-[A-Za-zА-Яа-яЁё]+)*$/;
+        if (!nameParts.every(part => namePartPattern.test(part))) return 'Имя и фамилия могут содержать только буквы, пробел и дефис.';
         return '';
       }
-      // Возвращает подсказку, если e-mail пустой, содержит пробел или не содержит @.
+      // Проверяет длину, части и домен адреса электронной почты.
       function getFeedbackEmailError(value) {
         const email = value.trim();
         if (!email) return 'Введите e-mail.';
+        if (email.length > 254) return 'E-mail должен быть не длиннее 254 символов.';
         if (/\s/.test(email)) return 'Уберите пробелы из e-mail.';
-        if (!email.includes('@')) return 'Введите e-mail с символом @.';
+        const atIndex = email.indexOf('@');
+        if (atIndex < 0) return 'Введите e-mail с символом @.';
+        if (atIndex !== email.lastIndexOf('@')) return 'Проверьте адрес e-mail.';
+        const localPart = email.slice(0, atIndex);
+        const domain = email.slice(atIndex + 1);
+        if (!localPart || !domain) return 'Проверьте адрес e-mail.';
+        if (!domain.includes('.')) return 'Укажите домен с точкой, например example.com.';
+        const localPartPattern = /^[\p{L}\p{N}.!#$%&'*+/=?^_`{|}~-]+$/u;
+        if (localPart.length > 64 || !localPartPattern.test(localPart) || localPart.startsWith('.') || localPart.endsWith('.') || localPart.includes('..')) {
+          return 'Проверьте адрес e-mail.';
+        }
+        const domainParts = domain.split('.');
+        const domainPartPattern = /^[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?$/u;
+        if (domainParts.some(part => part.length > 63 || !domainPartPattern.test(part))) return 'Проверьте адрес e-mail.';
+        const topLevelDomain = domainParts[domainParts.length - 1];
+        if (topLevelDomain.length < 2 || !/^\p{L}+$/u.test(topLevelDomain)) return 'Проверьте адрес e-mail.';
         return '';
       }
       // Показывает или очищает текст ошибки поля.

@@ -144,6 +144,33 @@
       <div class="mb-3 flex items-center justify-between gap-3"><h2 class="m-0 text-title-large font-semibold tracking-[-0.35px] text-on-surface" id="history-title">История трат</h2><span class="rounded-full bg-surface-container px-2 py-1 text-label font-semibold text-on-surface-variant" id="entry-count">0 записей</span></div>
       <div class="overflow-hidden rounded-xl border border-outline bg-surface" id="entries" aria-live="polite"></div>
     </section>
+    <section class="mt-6 min-w-0 rounded-xl border border-outline bg-surface p-4 shadow-level-1 sm:p-6 lg:col-span-2" aria-labelledby="feedback-title">
+      <div class="mb-5">
+        <h2 class="m-0 text-title-medium font-semibold tracking-[-0.35px] text-on-surface" id="feedback-title">Обратная связь</h2>
+      </div>
+      <form id="feedback-form" class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+        <div class="min-w-0">
+          <label class="mb-2 block text-body-small font-semibold text-on-surface-variant" for="feedback-name">Имя</label>
+          <input class="min-h-[45px] w-full rounded-lg border border-outline bg-surface px-3 text-body-small text-on-surface outline-none transition-colors placeholder:text-on-surface-variant focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/15 focus-visible:outline-none" id="feedback-name" name="name" type="text">
+        </div>
+        <div class="min-w-0">
+          <label class="mb-2 block text-body-small font-semibold text-on-surface-variant" for="feedback-email">E-mail</label>
+          <input class="min-h-[45px] w-full rounded-lg border border-outline bg-surface px-3 text-body-small text-on-surface outline-none transition-colors placeholder:text-on-surface-variant focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/15 focus-visible:outline-none" id="feedback-email" name="email" type="text" inputmode="email">
+        </div>
+        <div class="min-w-0">
+          <label class="mb-2 block text-body-small font-semibold text-on-surface-variant" for="feedback-phone">Номер</label>
+          <input class="min-h-[45px] w-full rounded-lg border border-outline bg-surface px-3 text-body-small text-on-surface outline-none transition-colors placeholder:text-on-surface-variant focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/15 focus-visible:outline-none" id="feedback-phone" name="phone" type="tel">
+        </div>
+        <div class="min-w-0 sm:col-span-2">
+          <label class="mb-2 block text-body-small font-semibold text-on-surface-variant" for="feedback-message">Сообщение</label>
+          <textarea class="min-h-[112px] w-full resize-y rounded-lg border border-outline bg-surface px-3 py-3 text-body-small text-on-surface outline-none transition-colors placeholder:text-on-surface-variant focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/15 focus-visible:outline-none" id="feedback-message" name="message"></textarea>
+        </div>
+        <div class="flex flex-col items-start gap-3 sm:col-span-2">
+          <button class="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg bg-primary px-4 text-label font-semibold text-on-primary transition-transform hover:-translate-y-px focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20" type="submit">Отправить</button>
+          <p class="m-0 text-body-small text-on-surface-variant" id="feedback-status" role="status" aria-live="polite" hidden>Спасибо, сообщение получено</p>
+        </div>
+      </form>
+    </section>
   </main>
   <script src="script.js" defer></script>
 </body>

@@ -12,6 +12,7 @@
       const cancelEditButton = document.querySelector('#cancel-edit');
       const entries = document.querySelector('#entries');
       const limitList = document.querySelector('#limit-list');
+      const budgetTotal = document.querySelector('#budget-total');
       const monthlyReport = document.querySelector('#monthly-report');
       const reportCopyButton = document.querySelector('#report-copy');
       const reportCopyStatus = document.querySelector('#report-copy-status');
@@ -175,6 +176,31 @@
             warning.textContent = `Превышение: ${numberFormat.format(remaining < 0n ? -remaining : remaining)}`;
             summary.append(warning);
           }
+        });
+        renderBudgetTotal(currentMonth);
+      }
+      // Показывает общий лимит, расходы и остаток за текущий месяц.
+      function renderBudgetTotal(currentMonth) {
+        const totalBudget = Object.values(limits).reduce((sum, amount) => sum + BigInt(amount), 0n);
+        const totalSpent = sumAmounts(expenses.filter(item => item.date.startsWith(`${currentMonth}-`)));
+        const totalRemaining = totalBudget - totalSpent;
+        const totals = [
+          ['Общий бюджет', totalBudget],
+          ['Потрачено', totalSpent],
+          ['Осталось', totalRemaining]
+        ];
+        budgetTotal.replaceChildren();
+        totals.forEach(([labelText, amount]) => {
+          const item = document.createElement('div');
+          item.className = 'flex min-w-0 flex-col gap-1 text-label text-on-surface-variant';
+          const label = document.createElement('span');
+          label.textContent = labelText;
+          const value = document.createElement('strong');
+          value.className = 'min-w-0 text-body-small font-semibold tabular-nums text-on-surface [overflow-wrap:anywhere]';
+          value.textContent = numberFormat.format(amount);
+          if (labelText === 'Осталось' && totalRemaining < 0n) value.classList.add('text-error');
+          item.append(label, value);
+          budgetTotal.append(item);
         });
       }
 

@@ -230,7 +230,28 @@
       function renderEmpty() {
         const empty = document.createElement('div');
         empty.className = 'px-4 py-10 text-center';
-        empty.innerHTML = '<div class="mx-auto mb-3 grid size-12 place-items-center rounded-xl bg-primary-container text-primary"><svg class="size-6" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7.5h14M7 4.5h10M7 10.5v8A1.5 1.5 0 0 0 8.5 20h7a1.5 1.5 0 0 0 1.5-1.5v-8M10 13v4m4-4v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="text-body-small font-semibold text-on-surface">Пока нет трат</div><div class="mt-1 text-label text-on-surface-variant">Добавьте первую запись — она появится здесь</div>';
+        const iconContainer = document.createElement('div');
+        iconContainer.className = 'mx-auto mb-3 grid size-12 place-items-center rounded-xl bg-primary-container text-primary';
+        const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        icon.setAttribute('class', 'size-6');
+        icon.setAttribute('viewBox', '0 0 24 24');
+        icon.setAttribute('fill', 'none');
+        icon.setAttribute('aria-hidden', 'true');
+        const iconPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        iconPath.setAttribute('d', 'M5 7.5h14M7 4.5h10M7 10.5v8A1.5 1.5 0 0 0 8.5 20h7a1.5 1.5 0 0 0 1.5-1.5v-8M10 13v4m4-4v4');
+        iconPath.setAttribute('stroke', 'currentColor');
+        iconPath.setAttribute('stroke-width', '1.7');
+        iconPath.setAttribute('stroke-linecap', 'round');
+        iconPath.setAttribute('stroke-linejoin', 'round');
+        icon.append(iconPath);
+        iconContainer.append(icon);
+        const title = document.createElement('div');
+        title.className = 'text-body-small font-semibold text-on-surface';
+        title.textContent = 'Пока нет трат';
+        const description = document.createElement('div');
+        description.className = 'mt-1 text-label text-on-surface-variant';
+        description.textContent = 'Добавьте первую запись — она появится здесь';
+        empty.append(iconContainer, title, description);
         entries.append(empty);
       }
       function renderMonthlyReport(now) {
@@ -602,6 +623,16 @@
         if (localNumber.length > 8) formatted += ` ${localNumber.slice(8, 10)}`;
         return formatted;
       }
+      // Находит позицию курсора после заданного количества цифр.
+      function findPhoneCaretPosition(value, digitCount) {
+        if (digitCount === 0) return 0;
+        let foundDigits = 0;
+        for (let index = 0; index < value.length; index += 1) {
+          if (/\d/.test(value[index])) foundDigits += 1;
+          if (foundDigits === digitCount) return index + 1;
+        }
+        return value.length;
+      }
       // Возвращает подсказку, если номер телефона заполнен неверно.
       function getFeedbackPhoneError(value) {
         const trimmedPhone = value.trim();
@@ -615,6 +646,8 @@
       // Проверяет и форматирует номер, сохраняя ошибку до исправления поля.
       function updateFeedbackPhone() {
         const enteredPhone = feedbackPhone.value;
+        const selectionStart = feedbackPhone.selectionStart ?? enteredPhone.length;
+        const digitsBeforeCaret = enteredPhone.slice(0, selectionStart).replace(/\D/g, '').length;
         const enteredDigits = enteredPhone.replace(/\D/g, '');
         const hasInvalidCharacters = /[^0-9+()\s-]/.test(enteredPhone);
         const hasTooManyDigits = enteredDigits.length > 11;
@@ -625,6 +658,8 @@
           return;
         }
         feedbackPhone.value = formatFeedbackPhone(enteredDigits);
+        const caretPosition = findPhoneCaretPosition(feedbackPhone.value, digitsBeforeCaret);
+        feedbackPhone.setSelectionRange(caretPosition, caretPosition);
         const phoneError = getFeedbackPhoneError(feedbackPhone.value);
         if (phoneError && (previousError || enteredDigits.length === 11)) {
           feedbackPhoneError.textContent = phoneError;

@@ -1,0 +1,1 @@
+npx --yes create-vite@latest app --template react --no-interactive

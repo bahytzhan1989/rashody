@@ -1,4 +1,4 @@
-function SpendCard({ category, amount, date, comment }) {
+function SpendCard({ category, amount, date, comment, onDelete }) {
   const formattedAmount = new Intl.NumberFormat('ru-RU', {
     maximumFractionDigits: 0,
   }).format(amount)
@@ -15,6 +15,13 @@ function SpendCard({ category, amount, date, comment }) {
         </p>
       </div>
       {comment && <p className="mt-3 text-sm text-gray-700">{comment}</p>}
+      <button
+        type="button"
+        className="mt-3 min-h-11 rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-800"
+        onClick={onDelete}
+      >
+        Удалить
+      </button>
     </article>
   )
 }

@@ -19,6 +19,11 @@ function App() {
     setSpends((currentSpends) => [newSpend, ...currentSpends])
   }
 
+  // Удаляет трату по её идентификатору.
+  function deleteSpend(spendId) {
+    setSpends((currentSpends) => currentSpends.filter((spend) => spend.id !== spendId))
+  }
+
   return (
     <main className="min-h-screen bg-gray-100 px-4 py-8 text-gray-900 sm:px-6">
       <div className="mx-auto max-w-xl">
@@ -43,6 +48,7 @@ function App() {
                 amount={spend.amount}
                 date={spend.date}
                 comment={spend.comment}
+                onDelete={() => deleteSpend(spend.id)}
               />
             ))}
           </section>

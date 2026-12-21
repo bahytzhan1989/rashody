@@ -1,16 +1,12 @@
-# React + Vite
+# Учёт расходов
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React приложение для учёта трат. Начальный список содержит три примера. Новую трату можно добавить через форму с категорией, суммой и необязательным комментарием. Дата добавления ставится автоматически, итог пересчитывается по списку.
 
-Currently, two official plugins are available:
+## Как проверить
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. В папке `app` запустите `npm run dev` и откройте `http://localhost:5173`.
+2. Добавьте трату с категорией «Дом», суммой `1250000` и комментарием. Она появится в списке с сегодняшней датой, а итог увеличится на `1 250 000 ₸`.
+3. Оставьте категорию или сумму пустой либо укажите сумму `0`: под полем появится сообщение, новая трата не добавится.
+4. Убедитесь, что начальные траты дают итог `19 500 ₸`.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Сборку можно проверить командой `npm run build` в папке `app`.

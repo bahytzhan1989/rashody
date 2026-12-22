@@ -106,7 +106,7 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#07111f] text-[#e5f1f5]">
+    <div className="app-shell min-h-screen bg-[#07111f] text-[#e5f1f5]">
       <header className="border-b border-[#294257] bg-[#081727]/90 backdrop-blur-xl">
         <div className="mx-auto flex h-[68px] max-w-5xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3 font-semibold tracking-wide"><span className="grid size-10 place-items-center rounded-xl border border-[#2dd4bf]/40 bg-[#2dd4bf]/10 text-[#2dd4bf] shadow-[0_0_24px_rgb(45_212_191/15%)]"><Bot aria-hidden="true" size={22} /></span><span>РАСХОДЫ<span className="ml-2 text-xs font-normal text-[#718da1]">AI FINANCE</span></span></div>

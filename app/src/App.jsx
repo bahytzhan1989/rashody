@@ -3,6 +3,7 @@ import { Wallet } from 'lucide-react'
 import SpendCard from './components/SpendCard.jsx'
 import SpendForm from './components/SpendForm.jsx'
 import BudgetCategoryCard from './components/BudgetCategoryCard.jsx'
+import FeedbackForm from './components/FeedbackForm.jsx'
 import { Button } from './components/ui/button.jsx'
 import { Card, CardContent } from './components/ui/card.jsx'
 
@@ -141,6 +142,7 @@ function App() {
         <section className="space-y-3 md:col-span-2" aria-label="Список трат">
           {spends.length === 0 ? <Card><CardContent className="p-6 text-sm text-[#60665f]">Пока нет трат. Добавьте первую запись.</CardContent></Card> : spends.map((spend) => <SpendCard key={spend.id} {...spend} onEdit={updateSpend} onDelete={() => deleteSpend(spend.id)} />)}
         </section>
+        <FeedbackForm />
       </main>
     </div>
   )

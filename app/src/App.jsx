@@ -8,6 +8,7 @@ import { Card, CardContent } from './components/ui/card.jsx'
 
 const storageKey = 'rashody-react-spends'
 const budgetsStorageKey = 'rashody-react-budgets'
+const templatesStorageKey = 'rashody-react-templates'
 const defaultCategories = ['Еда', 'Транспорт', 'Дом', 'Другое']
 const moneyFormatter = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 })
 
@@ -31,9 +32,20 @@ function readBudgets() {
   }
 }
 
+// Возвращает сохранённые шаблоны трат.
+function readTemplates() {
+  try {
+    const savedTemplates = JSON.parse(localStorage.getItem(templatesStorageKey) || '[]')
+    return Array.isArray(savedTemplates) ? savedTemplates.filter((template) => typeof template.name === 'string' && typeof template.category === 'string' && Number.isSafeInteger(template.amount) && template.amount > 0) : []
+  } catch {
+    return []
+  }
+}
+
 function App() {
   const [spends, setSpends] = useState(readSpends)
   const [budgets, setBudgets] = useState(readBudgets)
+  const [templates, setTemplates] = useState(readTemplates)
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const now = new Date()
   const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
@@ -58,6 +70,14 @@ function App() {
     }
   }, [budgets])
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(templatesStorageKey, JSON.stringify(templates))
+    } catch {
+      // Оставляет текущий экран доступным, если хранилище браузера недоступно.
+    }
+  }, [templates])
+
   // Добавляет новую трату в начало истории.
   function addSpend(newSpend) {
     setSpends((currentSpends) => [newSpend, ...currentSpends])
@@ -67,6 +87,16 @@ function App() {
   // Удаляет трату из истории.
   function deleteSpend(spendId) {
     setSpends((currentSpends) => currentSpends.filter((spend) => spend.id !== spendId))
+  }
+
+  // Обновляет существующую трату.
+  function updateSpend(updatedSpend) {
+    setSpends((currentSpends) => currentSpends.map((spend) => spend.id === updatedSpend.id ? updatedSpend : spend))
+  }
+
+  // Сохраняет новый шаблон и не добавляет трату в историю.
+  function saveTemplate(template) {
+    setTemplates((currentTemplates) => [template, ...currentTemplates])
   }
 
   // Сохраняет лимит одной категории.
@@ -98,7 +128,7 @@ function App() {
           <CardContent className="flex h-full flex-col justify-center gap-3 p-6">
             <h2 className="text-lg font-semibold">История трат</h2>
             <p className="text-sm text-[#60665f]">Всего записей: {spends.length}</p>
-            <SpendForm open={isDialogOpen} onOpenChange={setIsDialogOpen} onAdd={addSpend} />
+            <SpendForm open={isDialogOpen} onOpenChange={setIsDialogOpen} onAdd={addSpend} templates={templates} onSaveTemplate={saveTemplate} />
           </CardContent>
         </Card>
         <section className="space-y-4 md:col-span-2" aria-labelledby="budget-title">
@@ -109,7 +139,7 @@ function App() {
           <CardContent className="space-y-3 p-5"><h2 className="text-lg font-semibold">Отчёт за месяц</h2><p className="text-sm text-[#60665f]">Потрачено за текущий месяц: <strong className="text-[#242923]">{moneyFormatter.format(total)} ₸</strong></p>{categories.map((category) => { const categoryTotal = monthSpends.filter((spend) => spend.category === category).reduce((sum, spend) => sum + spend.amount, 0); return <div key={category} className="flex justify-between gap-3 border-t border-[#e8ebe5] pt-3 text-sm"><span>{category}</span><span className="font-semibold tabular-nums">{moneyFormatter.format(categoryTotal)} ₸</span></div> })}</CardContent>
         </Card>
         <section className="space-y-3 md:col-span-2" aria-label="Список трат">
-          {spends.length === 0 ? <Card><CardContent className="p-6 text-sm text-[#60665f]">Пока нет трат. Добавьте первую запись.</CardContent></Card> : spends.map((spend) => <SpendCard key={spend.id} {...spend} onDelete={() => deleteSpend(spend.id)} />)}
+          {spends.length === 0 ? <Card><CardContent className="p-6 text-sm text-[#60665f]">Пока нет трат. Добавьте первую запись.</CardContent></Card> : spends.map((spend) => <SpendCard key={spend.id} {...spend} onEdit={updateSpend} onDelete={() => deleteSpend(spend.id)} />)}
         </section>
       </main>
     </div>

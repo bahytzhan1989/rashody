@@ -2,10 +2,13 @@ import { useEffect, useState } from 'react'
 import { Wallet } from 'lucide-react'
 import SpendCard from './components/SpendCard.jsx'
 import SpendForm from './components/SpendForm.jsx'
+import BudgetCategoryCard from './components/BudgetCategoryCard.jsx'
 import { Button } from './components/ui/button.jsx'
 import { Card, CardContent } from './components/ui/card.jsx'
 
 const storageKey = 'rashody-react-spends'
+const budgetsStorageKey = 'rashody-react-budgets'
+const defaultCategories = ['Еда', 'Транспорт', 'Дом', 'Другое']
 const moneyFormatter = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 })
 
 // Возвращает сохранённые траты или пустой список.
@@ -18,12 +21,26 @@ function readSpends() {
   }
 }
 
+// Возвращает сохранённые лимиты категорий.
+function readBudgets() {
+  try {
+    const savedBudgets = JSON.parse(localStorage.getItem(budgetsStorageKey) || '{}')
+    return savedBudgets && typeof savedBudgets === 'object' && !Array.isArray(savedBudgets) ? savedBudgets : {}
+  } catch {
+    return {}
+  }
+}
+
 function App() {
   const [spends, setSpends] = useState(readSpends)
+  const [budgets, setBudgets] = useState(readBudgets)
   const [isDialogOpen, setIsDialogOpen] = useState(false)
-  const currentMonth = new Date().toISOString().slice(0, 7)
+  const now = new Date()
+  const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
   const monthSpends = spends.filter((spend) => spend.date?.slice(0, 7) === currentMonth)
   const total = monthSpends.reduce((sum, spend) => sum + spend.amount, 0)
+  const categories = [...new Set([...defaultCategories, ...Object.keys(budgets), ...monthSpends.map((spend) => spend.category)])]
+  const totalBudget = Object.values(budgets).reduce((sum, amount) => sum + (Number.isSafeInteger(amount) && amount > 0 ? amount : 0), 0)
 
   useEffect(() => {
     try {
@@ -32,6 +49,14 @@ function App() {
       // Оставляет текущий экран доступным, если хранилище браузера недоступно.
     }
   }, [spends])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(budgetsStorageKey, JSON.stringify(budgets))
+    } catch {
+      // Оставляет текущий экран доступным, если хранилище браузера недоступно.
+    }
+  }, [budgets])
 
   // Добавляет новую трату в начало истории.
   function addSpend(newSpend) {
@@ -42,6 +67,11 @@ function App() {
   // Удаляет трату из истории.
   function deleteSpend(spendId) {
     setSpends((currentSpends) => currentSpends.filter((spend) => spend.id !== spendId))
+  }
+
+  // Сохраняет лимит одной категории.
+  function saveBudget(category, amount) {
+    setBudgets((currentBudgets) => ({ ...currentBudgets, [category]: amount }))
   }
 
   return (
@@ -70,6 +100,13 @@ function App() {
             <p className="text-sm text-[#60665f]">Всего записей: {spends.length}</p>
             <SpendForm open={isDialogOpen} onOpenChange={setIsDialogOpen} onAdd={addSpend} />
           </CardContent>
+        </Card>
+        <section className="space-y-4 md:col-span-2" aria-labelledby="budget-title">
+          <div><h2 id="budget-title" className="text-xl font-semibold">Лимиты по категориям</h2><p className="mt-1 text-sm text-[#60665f]">Общий бюджет: <strong className="text-[#242923]">{moneyFormatter.format(totalBudget)} ₸</strong> · Потрачено: <strong className="text-[#242923]">{moneyFormatter.format(total)} ₸</strong> · Осталось: <strong className="text-[#242923]">{moneyFormatter.format(totalBudget - total)} ₸</strong></p></div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{categories.map((category) => <BudgetCategoryCard key={category} category={category} limit={budgets[category] || 0} spent={monthSpends.filter((spend) => spend.category === category).reduce((sum, spend) => sum + spend.amount, 0)} onSave={saveBudget} />)}</div>
+        </section>
+        <Card className="md:col-span-2">
+          <CardContent className="space-y-3 p-5"><h2 className="text-lg font-semibold">Отчёт за месяц</h2><p className="text-sm text-[#60665f]">Потрачено за текущий месяц: <strong className="text-[#242923]">{moneyFormatter.format(total)} ₸</strong></p>{categories.map((category) => { const categoryTotal = monthSpends.filter((spend) => spend.category === category).reduce((sum, spend) => sum + spend.amount, 0); return <div key={category} className="flex justify-between gap-3 border-t border-[#e8ebe5] pt-3 text-sm"><span>{category}</span><span className="font-semibold tabular-nums">{moneyFormatter.format(categoryTotal)} ₸</span></div> })}</CardContent>
         </Card>
         <section className="space-y-3 md:col-span-2" aria-label="Список трат">
           {spends.length === 0 ? <Card><CardContent className="p-6 text-sm text-[#60665f]">Пока нет трат. Добавьте первую запись.</CardContent></Card> : spends.map((spend) => <SpendCard key={spend.id} {...spend} onDelete={() => deleteSpend(spend.id)} />)}

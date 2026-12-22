@@ -85,13 +85,13 @@ function FeedbackForm() {
   return (
     <Card className="md:col-span-2">
       <CardContent className="space-y-4 p-5 sm:p-6">
-        <div><h2 className="text-lg font-semibold">Обратная связь</h2><p className="mt-1 text-sm text-[#60665f]">Форма проверяет данные и показывает подтверждение отправки.</p></div>
+        <div className="border-l-4 border-[#7c203a] pl-3"><h2 className="text-lg font-semibold">Обратная связь</h2><p className="mt-1 text-sm text-[#60665f]">Форма проверяет данные и показывает подтверждение отправки.</p></div>
         <form className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2" onSubmit={handleSubmit} noValidate>
           <div className="min-w-0 space-y-2"><Label htmlFor="feedback-name">Имя</Label><Input ref={nameRef} id="feedback-name" className="min-h-11" value={name} onChange={(event) => setName(event.target.value)} aria-invalid={Boolean(errors.name)} />{errors.name && <p className="text-sm text-[#b3261e]" role="alert">{errors.name}</p>}</div>
           <div className="min-w-0 space-y-2"><Label htmlFor="feedback-email">E-mail</Label><Input ref={emailRef} id="feedback-email" className="min-h-11" type="email" inputMode="email" value={email} onChange={(event) => setEmail(event.target.value)} aria-invalid={Boolean(errors.email)} />{errors.email && <p className="text-sm text-[#b3261e]" role="alert">{errors.email}</p>}</div>
           <div className="min-w-0 space-y-2"><Label htmlFor="feedback-phone">Номер</Label><Input ref={phoneRef} id="feedback-phone" className="min-h-11" type="tel" inputMode="numeric" placeholder="+7 (___) ___ __ __" value={phone} onChange={(event) => setPhone(formatPhone(event.target.value))} aria-invalid={Boolean(errors.phone)} />{errors.phone && <p className="text-sm text-[#b3261e]" role="alert">{errors.phone}</p>}</div>
           <div className="min-w-0 space-y-2"><Label htmlFor="feedback-message">Сообщение</Label><textarea ref={messageRef} id="feedback-message" className="min-h-28 w-full resize-y rounded-md border border-input bg-background px-3 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring" value={message} onChange={(event) => setMessage(event.target.value)} aria-invalid={Boolean(errors.message)} />{errors.message && <p className="text-sm text-[#b3261e]" role="alert">{errors.message}</p>}</div>
-          <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center"><Button className="min-h-11 bg-[#7c203a] text-white hover:bg-[#651a30]" type="submit">Отправить</Button>{submitted && <p className="text-sm text-[#326849]" role="status" aria-live="polite">Спасибо, сообщение получено</p>}</div>
+          <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center"><Button size="xl" className="bg-[#7c203a] text-white hover:bg-[#651a30]" type="submit">Отправить</Button>{submitted && <p className="text-sm text-[#326849]" role="status" aria-live="polite">Спасибо, сообщение получено</p>}</div>
         </form>
       </CardContent>
     </Card>

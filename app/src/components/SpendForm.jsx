@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Button } from './ui/button.jsx'
 import { Input } from './ui/input.jsx'
 import { Label } from './ui/label.jsx'
@@ -60,16 +60,16 @@ function SpendForm({ open, onOpenChange, onAdd, templates, onSaveTemplate }) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogTrigger asChild><Button className="min-h-11 w-full bg-[#7c203a] text-white hover:bg-[#651a30]">Добавить трату</Button></DialogTrigger>
+      <DialogTrigger asChild><Button className="min-h-11 w-full bg-[#2dd4bf] text-[#06251f] hover:bg-[#14b8a6]">Добавить трату</Button></DialogTrigger>
       <DialogContent>
         <DialogHeader><DialogTitle>Новая трата</DialogTitle><DialogDescription>Укажите категорию, сумму и при желании комментарий.</DialogDescription></DialogHeader>
         <form className="space-y-4" onSubmit={handleSubmit} noValidate>
           {templates.length > 0 && <div className="space-y-2"><Label htmlFor="spend-template">Шаблон</Label><select id="spend-template" className="min-h-11 w-full rounded-md border border-input bg-background px-3" defaultValue="" onChange={applyTemplate}><option value="">Выберите шаблон</option>{templates.map((template) => <option key={template.id} value={template.id}>{template.name}</option>)}</select></div>}
           <div className="space-y-2"><Label htmlFor="spend-category">Категория</Label><Input id="spend-category" className="min-h-11" value={category} onChange={(event) => setCategory(event.target.value)} aria-invalid={error !== '' && category.trim() === ''} /></div>
-          <div className="space-y-2"><Label htmlFor="spend-amount">Сумма, ₸</Label><Input id="spend-amount" className="min-h-11" type="number" min="1" step="1" placeholder="Например, 1 250 000" value={amount} onChange={(event) => setAmount(event.target.value)} aria-invalid={error !== '' && (amount.trim() === '' || Number(amount) <= 0)} />{error && <p className="text-sm text-[#b3261e]" role="alert">{error}</p>}</div>
+          <div className="space-y-2"><Label htmlFor="spend-amount">Сумма, ₸</Label><Input id="spend-amount" className="min-h-11" type="number" min="1" step="1" placeholder="Например, 1 250 000" value={amount} onChange={(event) => setAmount(event.target.value)} aria-invalid={error !== '' && (amount.trim() === '' || Number(amount) <= 0)} />{error && <p className="text-sm text-[#fda4af]" role="alert">{error}</p>}</div>
           <div className="space-y-2"><Label htmlFor="spend-comment">Комментарий (необязательно)</Label><Input id="spend-comment" className="min-h-11" value={comment} onChange={(event) => setComment(event.target.value)} /></div>
-          <div className="space-y-2 rounded-lg border border-[#e8ebe5] p-3"><Label htmlFor="template-name">Сохранить поля как шаблон</Label><Input id="template-name" className="min-h-11" placeholder="Название шаблона" value={templateName} onChange={(event) => setTemplateName(event.target.value)} /><Button className="min-h-11 w-full" type="button" variant="outline" onClick={handleSaveTemplate}>Сохранить шаблон</Button></div>
-          <Button className="min-h-11 w-full bg-[#7c203a] text-white hover:bg-[#651a30]" type="submit">Сохранить трату</Button>
+          <div className="space-y-2 rounded-lg border border-[#294257] p-3"><Label htmlFor="template-name">Сохранить поля как шаблон</Label><Input id="template-name" className="min-h-11" placeholder="Название шаблона" value={templateName} onChange={(event) => setTemplateName(event.target.value)} /><Button className="min-h-11 w-full" type="button" variant="outline" onClick={handleSaveTemplate}>Сохранить шаблон</Button></div>
+          <Button className="min-h-11 w-full bg-[#2dd4bf] text-[#06251f] hover:bg-[#14b8a6]" type="submit">Сохранить трату</Button>
         </form>
       </DialogContent>
     </Dialog>
@@ -77,3 +77,6 @@ function SpendForm({ open, onOpenChange, onAdd, templates, onSaveTemplate }) {
 }
 
 export default SpendForm
+
+
+

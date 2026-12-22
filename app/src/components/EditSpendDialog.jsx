@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { Button } from './ui/button.jsx'
 import { Input } from './ui/input.jsx'
 import { Label } from './ui/label.jsx'
@@ -54,8 +54,8 @@ function EditSpendDialog({ spend, onSave }) {
           <div className="space-y-2"><Label htmlFor={`edit-amount-${spend.id}`}>Сумма, ₸</Label><Input id={`edit-amount-${spend.id}`} className="min-h-11" type="number" min="1" step="1" value={amount} onChange={(event) => setAmount(event.target.value)} /></div>
           <div className="space-y-2"><Label htmlFor={`edit-date-${spend.id}`}>Дата</Label><Input id={`edit-date-${spend.id}`} className="min-h-11" type="date" value={date} onChange={(event) => setDate(event.target.value)} /></div>
           <div className="space-y-2"><Label htmlFor={`edit-comment-${spend.id}`}>Комментарий</Label><Input id={`edit-comment-${spend.id}`} className="min-h-11" value={comment} onChange={(event) => setComment(event.target.value)} /></div>
-          {error && <p className="text-sm text-[#b3261e]" role="alert">{error}</p>}
-          <Button className="min-h-11 w-full bg-[#7c203a] text-white hover:bg-[#651a30]" type="submit">Сохранить изменения</Button>
+          {error && <p className="text-sm text-[#fda4af]" role="alert">{error}</p>}
+          <Button className="min-h-11 w-full bg-[#2dd4bf] text-[#06251f] hover:bg-[#14b8a6]" type="submit">Сохранить изменения</Button>
         </form>
       </DialogContent>
     </Dialog>
@@ -63,3 +63,6 @@ function EditSpendDialog({ spend, onSave }) {
 }
 
 export default EditSpendDialog
+
+
+

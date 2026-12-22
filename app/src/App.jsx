@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Wallet } from 'lucide-react'
+﻿import { useEffect, useState } from 'react'
+import { Bot, Wallet } from 'lucide-react'
 import SpendCard from './components/SpendCard.jsx'
 import SpendForm from './components/SpendForm.jsx'
 import BudgetCategoryCard from './components/BudgetCategoryCard.jsx'
@@ -106,20 +106,20 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f6f2] text-[#242923]">
-      <header className="border-b border-[#e8ebe5] bg-white">
+    <div className="min-h-screen bg-[#07111f] text-[#e5f1f5]">
+      <header className="border-b border-[#294257] bg-[#081727]/90 backdrop-blur-xl">
         <div className="mx-auto flex h-[68px] max-w-5xl items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-3 font-semibold"><span className="grid size-10 place-items-center rounded-lg bg-[#7c203a] text-white"><Wallet aria-hidden="true" size={20} /></span>Расходы</div>
-          <span className="text-sm text-[#60665f]">Ваш бюджет под контролем</span>
+          <div className="flex items-center gap-3 font-semibold tracking-wide"><span className="grid size-10 place-items-center rounded-xl border border-[#2dd4bf]/40 bg-[#2dd4bf]/10 text-[#2dd4bf] shadow-[0_0_24px_rgb(45_212_191/15%)]"><Bot aria-hidden="true" size={22} /></span><span>РАСХОДЫ<span className="ml-2 text-xs font-normal text-[#718da1]">AI FINANCE</span></span></div>
+          <span className="flex items-center gap-2 text-sm text-[#9cb5c5]"><span className="size-2 rounded-full bg-[#2dd4bf] shadow-[0_0_12px_#2dd4bf]" />Система активна</span>
         </div>
       </header>
       <main className="mx-auto grid max-w-5xl gap-6 px-4 py-8 sm:px-6 sm:py-12 md:grid-cols-2">
         <section className="md:col-span-2">
-          <p className="mb-2 text-xs font-bold tracking-widest text-[#7c203a]">ЛИЧНЫЙ БЮДЖЕТ</p>
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Мои расходы</h1>
-          <p className="mt-2 text-sm text-[#60665f]">Добавляйте траты и следите за расходами в течение месяца.</p>
+          <p className="mb-2 text-xs font-bold tracking-[0.24em] text-[#2dd4bf]">ЦИФРОВАЯ ПАНЕЛЬ УПРАВЛЕНИЯ</p>
+          <h1 className="bg-gradient-to-r from-white via-[#d8fbff] to-[#2dd4bf] bg-clip-text text-3xl font-bold tracking-tight text-transparent sm:text-4xl">Финансовый обзор</h1>
+          <p className="mt-2 text-sm text-[#9cb5c5]">Контроль расходов в реальном времени</p>
         </section>
-        <Card className="min-h-36 border-0 bg-[#7c203a] text-white shadow-md">
+        <Card className="min-h-36 border-0 bg-[#2dd4bf] text-[#06251f] shadow-md">
           <CardContent className="flex h-full items-center justify-between p-6">
             <div><p className="text-sm font-semibold">Итого за месяц</p><p className="mt-1 text-sm opacity-80">{new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' }).format(new Date())}</p><p className="mt-3 text-3xl font-bold tabular-nums">{moneyFormatter.format(total)} ₸</p></div>
             <Wallet aria-hidden="true" size={28} />
@@ -128,19 +128,19 @@ function App() {
         <Card className="min-h-36">
           <CardContent className="flex h-full flex-col justify-center gap-3 p-6">
             <h2 className="text-lg font-semibold">История трат</h2>
-            <p className="text-sm text-[#60665f]">Всего записей: {spends.length}</p>
+            <p className="text-sm text-[#9cb5c5]">Всего записей: {spends.length}</p>
             <SpendForm open={isDialogOpen} onOpenChange={setIsDialogOpen} onAdd={addSpend} templates={templates} onSaveTemplate={saveTemplate} />
           </CardContent>
         </Card>
         <section className="space-y-4 md:col-span-2" aria-labelledby="budget-title">
-          <div><h2 id="budget-title" className="text-xl font-semibold">Лимиты по категориям</h2><p className="mt-1 text-sm text-[#60665f]">Общий бюджет: <strong className="text-[#242923]">{moneyFormatter.format(totalBudget)} ₸</strong> · Потрачено: <strong className="text-[#242923]">{moneyFormatter.format(total)} ₸</strong> · Осталось: <strong className="text-[#242923]">{moneyFormatter.format(totalBudget - total)} ₸</strong></p></div>
+          <div><h2 id="budget-title" className="text-xl font-semibold">Лимиты по категориям</h2><p className="mt-1 text-sm text-[#9cb5c5]">Общий бюджет: <strong className="text-[#e5f1f5]">{moneyFormatter.format(totalBudget)} ₸</strong> · Потрачено: <strong className="text-[#e5f1f5]">{moneyFormatter.format(total)} ₸</strong> · Осталось: <strong className="text-[#e5f1f5]">{moneyFormatter.format(totalBudget - total)} ₸</strong></p></div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{categories.map((category) => <BudgetCategoryCard key={category} category={category} limit={budgets[category] || 0} spent={monthSpends.filter((spend) => spend.category === category).reduce((sum, spend) => sum + spend.amount, 0)} onSave={saveBudget} />)}</div>
         </section>
         <Card className="md:col-span-2">
-          <CardContent className="space-y-3 p-5"><h2 className="text-lg font-semibold">Отчёт за месяц</h2><p className="text-sm text-[#60665f]">Потрачено за текущий месяц: <strong className="text-[#242923]">{moneyFormatter.format(total)} ₸</strong></p>{categories.map((category) => { const categoryTotal = monthSpends.filter((spend) => spend.category === category).reduce((sum, spend) => sum + spend.amount, 0); return <div key={category} className="flex justify-between gap-3 border-t border-[#e8ebe5] pt-3 text-sm"><span>{category}</span><span className="font-semibold tabular-nums">{moneyFormatter.format(categoryTotal)} ₸</span></div> })}</CardContent>
+          <CardContent className="space-y-3 p-5"><h2 className="text-lg font-semibold">Отчёт за месяц</h2><p className="text-sm text-[#9cb5c5]">Потрачено за текущий месяц: <strong className="text-[#e5f1f5]">{moneyFormatter.format(total)} ₸</strong></p>{categories.map((category) => { const categoryTotal = monthSpends.filter((spend) => spend.category === category).reduce((sum, spend) => sum + spend.amount, 0); return <div key={category} className="flex justify-between gap-3 border-t border-[#294257] pt-3 text-sm"><span>{category}</span><span className="font-semibold tabular-nums">{moneyFormatter.format(categoryTotal)} ₸</span></div> })}</CardContent>
         </Card>
         <section className="space-y-3 md:col-span-2" aria-label="Список трат">
-          {spends.length === 0 ? <Card><CardContent className="p-6 text-sm text-[#60665f]">Пока нет трат. Добавьте первую запись.</CardContent></Card> : spends.map((spend) => <SpendCard key={spend.id} {...spend} onEdit={updateSpend} onDelete={() => deleteSpend(spend.id)} />)}
+          {spends.length === 0 ? <Card><CardContent className="p-6 text-sm text-[#9cb5c5]">Пока нет трат. Добавьте первую запись.</CardContent></Card> : spends.map((spend) => <SpendCard key={spend.id} {...spend} onEdit={updateSpend} onDelete={() => deleteSpend(spend.id)} />)}
         </section>
         <FeedbackForm />
       </main>
@@ -149,3 +149,6 @@ function App() {
 }
 
 export default App
+
+
+
